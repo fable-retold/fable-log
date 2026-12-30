@@ -1,6 +1,6 @@
 {
     "name": "fable-log",
-    "version": "3.0.19",
+    "version": "3.0.20",
     "description": "A simple logging wrapper.",
     "main": "source/Fable-Log.js",
     "scripts": {
