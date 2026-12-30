@@ -204,10 +204,10 @@ class FableLog extends libFableServiceProviderBase
 
 		let tmpEndTime = +new Date();
 
-		let tmpMs = parseInt(pTimeDelta%1000);
-		let tmpSeconds = parseInt((pTimeDelta/1000)%60);
-		let tmpMinutes = parseInt((pTimeDelta/(1000*60))%60);
-		let tmpHours = parseInt(pTimeDelta/(1000*60*60));
+		let tmpMs = Math.trunc(pTimeDelta%1000);
+		let tmpSeconds = Math.trunc((pTimeDelta/1000)%60);
+		let tmpMinutes = Math.trunc((pTimeDelta/(1000*60))%60);
+		let tmpHours = Math.trunc(pTimeDelta/(1000*60*60));
 
 		tmpMs = (tmpMs < 10) ? "00"+tmpMs : (tmpMs < 100) ? "0"+tmpMs : tmpMs;
 		tmpSeconds = (tmpSeconds < 10) ? "0"+tmpSeconds : tmpSeconds;

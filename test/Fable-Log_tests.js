@@ -121,6 +121,28 @@ suite
 				);
 				test
 				(
+					'format millisecond durations without adding hours',
+					function()
+					{
+						let tmpFableLog = new libFableLog({LogStreams:[]});
+						let tmpMessage;
+						tmpFableLog.info = (pMessage) =>
+						{
+							tmpMessage = pMessage;
+						};
+
+						for (let i = 1; i <= 3; i++)
+						{
+							tmpFableLog.logTimeDeltaHuman(i);
+							Expect(tmpMessage).to.contain(`(${i}ms) or (00:00:00.00${i})`);
+						}
+
+						tmpFableLog.logTimeDeltaHuman(3723004);
+						Expect(tmpMessage).to.contain('(3723004ms) or (01:02:03.004)');
+					}
+				);
+				test
+				(
 					'shorter time spans',
 					function()
 					{
